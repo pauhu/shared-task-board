@@ -17,7 +17,7 @@ This repository is a base pack: the open method in [METHOD.md](METHOD.md), plus 
 
 ## Utensils
 
-Empty templates and checks for the files the method names. Each check exits 0 when the records it reads are well formed and 1 otherwise. A check proves record format and links, not that the method is complete.
+Empty templates and checks for the files the method names. Each check prints PASS, FAIL or SKIP and exits 1 only on FAIL. SKIP means the record has no entries yet, so nothing was verified; on an empty template a PASS means there was no record to fail, not that the work was done. A check proves record format and links, not that the method is complete, and it never runs a test or reads a served copy.
 
 - `roles.md`: one entry per agent role with purpose, reads, writes, tools and tasks held (`roles.md` section headings are placeholders).
 - `tasks.tsv`: the one task list, with version numbers and holders (header only).
@@ -26,7 +26,7 @@ Empty templates and checks for the files the method names. Each check exits 0 wh
 - `limits.md`: stop rules as whole numbers, written before the run.
 - `runlog/log.tsv`: the append-only log of claims, writes, handoffs, releases and reviews (header only).
 - `checks/check-roles.sh`: fails a role with a blank purpose, read, write or tool field.
-- `checks/check-tasks.sh`: fails a task listed twice, with no holder, or with a bad version or status.
+- `checks/check-tasks.sh`: fails a task listed twice, with no holder, a bad version or status, a claimed or active task whose `lease_expires` is not a real UTC time or is already in the past, or a runlog row with a bad time, version, event or unknown task. Header only: SKIP. State transitions are not replayed: the check sees only the current status.
 - `checks/check-handoffs.sh`: fails a handoff with a blank field or a hash that is not hex.
 - `checks/check-reviews.sh`: fails a review with no SHIP or REVISE verdict, or where the reviewer is the producer.
 - `checks/check-limits.sh`: fails a stop limit that is not a whole number, or sets limits with no question route.
