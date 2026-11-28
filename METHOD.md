@@ -32,6 +32,8 @@ Accept when:
 
 ## 3. Keep shared state in one place
 
+Task states: open, claimed, active, released, done.
+
 All task status lives in one task list file. Every change to a status is a write with a version number. An agent writes
 only if the version it read is still the current one. If the version changed, the agent reads again and decides afresh.
 This is compare-and-set. The version check and the write must be one atomic operation, such as a database transaction, a
