@@ -1,6 +1,6 @@
 # Pauhu Multi-Agent Work
 
-> Multi-agent method: run several AI agents on shared work with atomic claims, reviews and receipts. Reading is free; backend access requires a free Pauhu developer key.
+> Multi-agent method: run several AI agents on shared work with coordinated claims, reviews and receipts. Reading is free; backend access requires a free Pauhu developer key.
 
 - [Developer key](https://api.pauhu.ai/v1/dev/github/start): sign in with GitHub; free, 90 days, 50 requests a day, at most 5 a minute
 - [METHOD.md](METHOD.md): the open method

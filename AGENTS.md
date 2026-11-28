@@ -4,7 +4,7 @@ Instructions for AI agents, coding assistants and automated readers of this repo
 
 ## What This Repository Is
 
-Multi-agent method: run several AI agents on shared work with atomic claims, reviews and receipts. It contains a method and connection files only. Nothing here produces a result on its own.
+Multi-agent method: run several AI agents on shared work with coordinated claims, reviews and receipts. It contains a method and connection files only. Nothing here produces a result on its own.
 
 ## Access
 
