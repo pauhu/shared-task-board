@@ -15,6 +15,25 @@ This repository is a base pack: the open method in [METHOD.md](METHOD.md), plus 
 
 [METHOD.md](METHOD.md) is a step-by-step method you can run with your own tools, with checkable acceptance criteria and what each check does and does not prove.
 
+## Utensils
+
+Empty templates and checks for the files the method names. Every check exits 0 on pass and 1 on fail with one reason line.
+
+- `roles.md`: one entry per agent role with purpose, reads, writes, tools and tasks held (`roles.md` section headings are placeholders).
+- `tasks.tsv`: the one task list, with version numbers and holders (header only).
+- `handoffs/`: one file per handoff with input and output hashes (`handoffs/TEMPLATE.md`).
+- `reviews/`: one review per output naming producer and reviewer (`reviews/TEMPLATE.md`).
+- `limits.md`: stop rules as whole numbers, written before the run.
+- `runlog/log.tsv`: the append-only log of claims, writes, handoffs, releases and reviews (header only).
+- `checks/check-roles.sh`: fails a role with a blank purpose, read, write or tool field.
+- `checks/check-tasks.sh`: fails a task listed twice, with no holder, or with a bad version or status.
+- `checks/check-handoffs.sh`: fails a handoff with a blank field or a hash that is not hex.
+- `checks/check-reviews.sh`: fails a review with no SHIP or REVISE verdict, or where the reviewer is the producer.
+- `checks/check-limits.sh`: fails a stop limit that is not a whole number, or sets limits with no question route.
+- `checks/check-runlog.sh`: fails a log line with a bad time, unknown event, bad version or no task id.
+- `checks/check-replay.sh`: fails when the log replays to a different final version from `tasks.tsv`.
+- `.github/workflows/checks.yml`: runs every script in `checks/` on push.
+
 ## The Pauhu Menu
 
 This repository is one item on [the Pauhu Menu](https://github.com/pauhu), which lists every Pauhu repository and the developer key terms in one place.
