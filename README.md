@@ -1,6 +1,6 @@
-# Pauhu Multi-Agent Work
+# Pauhu Shared Task Board
 
-Multi-agent method: run several AI agents on shared work with coordinated claims, reviews and receipts. Free developer key via GitHub.
+Shared task board method: run several AI workers on shared work with coordinated claims, reviews and receipts. Free developer key via GitHub.
 
 This repository is a base pack: the open method in [METHOD.md](METHOD.md), plus everything an AI coding assistant needs to connect to the Pauhu demo backend over MCP. Fork it and build your own expansion pack.
 
@@ -9,7 +9,7 @@ This repository is a base pack: the open method in [METHOD.md](METHOD.md), plus 
 1. Get a free Pauhu developer key by signing in with GitHub at https://api.pauhu.ai/v1/dev/github/start (terms: https://pauhu.dev/developer-terms/). Free, 90 days, 50 requests a day (reset 00:00 UTC), at most 5 a minute.
 2. Set it in your own environment: `export PAUHU_DEV_KEY=...`
 3. Run one example: `bash examples/quickstart.sh`, `node examples/quickstart.mjs` or `python3 examples/quickstart.py`. Without a key, each stops and says where to get one.
-4. To connect an AI assistant, use `examples/mcp-config.json` or `server.json`. Instructions for agents are in [AGENTS.md](AGENTS.md).
+4. To connect an AI assistant, use `examples/mcp-config.json` or `server.json`. Instructions for AI assistants are in [AGENTS.md](AGENTS.md).
 
 ## The Method
 
@@ -19,7 +19,7 @@ This repository is a base pack: the open method in [METHOD.md](METHOD.md), plus 
 
 Empty templates and checks for the files the method names. Each check prints PASS, FAIL or SKIP and exits 1 only on FAIL. SKIP means the record has no entries yet, so nothing was verified; on an empty template a PASS means there was no record to fail, not that the work was done. A check proves record format and links, not that the method is complete, and it never runs a test or reads a served copy.
 
-- `roles.md`: one entry per agent role with purpose, reads, writes, tools and tasks held (`roles.md` section headings are placeholders).
+- `roles.md`: one entry per worker role with purpose, reads, writes, tools and tasks held (`roles.md` section headings are placeholders).
 - `tasks.tsv`: the one task list, with version numbers and holders (header only).
 - `handoffs/`: one file per handoff with input and output hashes (`handoffs/TEMPLATE.md`).
 - `reviews/`: one review per output naming producer and reviewer (`reviews/TEMPLATE.md`).

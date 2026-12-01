@@ -5,7 +5,7 @@
 f=limits.md
 [ -f "$f" ] || { echo "FAIL: $f is missing"; exit 1; }
 r=$(sed -n 's/^Max rounds per task (whole number):[[:space:]]*//p' "$f" | sed -n 1p)
-c=$(sed -n 's/^Max calls per agent per hour (whole number):[[:space:]]*//p' "$f" | sed -n 1p)
+c=$(sed -n 's/^Max calls per worker per hour (whole number):[[:space:]]*//p' "$f" | sed -n 1p)
 q=$(sed -n 's/^Questions go to a person when:[[:space:]]*//p' "$f" | sed -n 1p)
 for n in "$r" "$c"; do
   [ -z "$n" ] && continue

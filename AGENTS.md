@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Instructions for AI agents, coding assistants and automated readers of this repository.
+Instructions for AI assistants, coding tools and automated readers of this repository.
 
 ## What This Repository Is
 
-Multi-agent method: run several AI agents on shared work with coordinated claims, reviews and receipts. It contains a method and connection files only. Nothing here produces a result on its own.
+Shared task board method: run several AI workers on shared work with coordinated claims, reviews and receipts. It contains a method and connection files only. Nothing here produces a result on its own.
 
 ## Access
 
@@ -16,7 +16,7 @@ Multi-agent method: run several AI agents on shared work with coordinated claims
 
 - Remote server: https://mcp.pauhu.ai/mcp (streamable HTTP), described in `server.json`.
 - Send the header `Authorization: Bearer <developer key>`. Keep the key out of code, commits and logs.
-- Skill for agents: `skills/pauhu-developer-key/SKILL.md`.
+- Skill for AI assistants: `skills/pauhu-developer-key/SKILL.md`.
 
 ## Do Not
 

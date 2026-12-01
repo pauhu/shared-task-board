@@ -1,19 +1,19 @@
-# Multi-Agent Work: An Open Method
+# Multi-Worker Work: An Open Method
 
 Copyright © 2026 Pauhu Ltd. Written and maintained by Pauhu Ltd. Free to use, copy and adapt under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with credit to Pauhu Ltd.
 
-A practical method for running several agents on one body of work without them overwriting each other, claiming the same
+A practical method for running several workers on one body of work without them overwriting each other, claiming the same
 task twice or checking their own output. It needs no special framework. Plain files, short records and a few rules do the
 job.
 
 ## The method
 
-Work through the steps in order. Every agent in the system follows the same rules, including the coordinating one.
+Work through the steps in order. Every worker in the system follows the same rules, including the coordinating one.
 
 ## 1. Name one owner per task
 
-Every task has one accountable owner, a named person or a named role. An agent may work on a task only when the task
-record names it as the holder. Two agents never hold the same task.
+Every task has one accountable owner, a named person or a named role. An worker may work on a task only when the task
+record names it as the holder. Two workers never hold the same task.
 
 Accept when:
 
@@ -22,44 +22,44 @@ Accept when:
 
 ## 2. Write each role down
 
-Write `roles.md`. For each agent role, record its purpose, the inputs it may read, the outputs it may write, the tools it
+Write `roles.md`. For each worker role, record its purpose, the inputs it may read, the outputs it may write, the tools it
 may use and the tasks it may hold. A role that is not written down is not run.
 
 Accept when:
 
-- every running agent maps to one role in `roles.md`;
+- every running worker maps to one role in `roles.md`;
 - no role lists a write path that another role also writes, unless the file says which one wins.
 
 ## 3. Keep shared state in one place
 
 Task states: open, claimed, active, released, done.
 
-All task status lives in one task list file. Every change to a status is a write with a version number. An agent writes
-only if the version it read is still the current one. If the version changed, the agent reads again and decides afresh.
+All task status lives in one task list file. Every change to a status is a write with a version number. An worker writes
+only if the version it read is still the current one. If the version changed, the worker reads again and decides afresh.
 This is compare-and-set. The version check and the write must be one atomic operation, such as a database transaction, a
-conditional write or a lock. A version check followed by a separate write does not prevent races, because another agent can
-write between the two steps. The check stops two agents from silently overwriting each other only when it is atomic.
+conditional write or a lock. A version check followed by a separate write does not prevent races, because another worker can
+write between the two steps. The check stops two workers from silently overwriting each other only when it is atomic.
 
 Accept when:
 
-- a concurrency test with two agents writing the same task, run against the atomic write, produces one accepted write and one refused write;
+- a concurrency test with two workers writing the same task, run against the atomic write, produces one accepted write and one refused write;
 - the refused write is logged, not dropped.
 
 ## 4. Make handoffs records
 
-When one agent passes work to another, it writes a handoff file. The file names the task id, the hash of the input, the
+When one worker passes work to another, it writes a handoff file. The file names the task id, the hash of the input, the
 hash of the output, what was checked, what was not checked and the next holder. A handoff with no output hash is
 incomplete and is not picked up.
 
 Accept when:
 
-- the receiving agent can rebuild its input from the handoff file and the hashes match;
+- the receiving worker can rebuild its input from the handoff file and the hashes match;
 - an incomplete handoff stays with the sender.
 
 ## 5. Lease the work, do not assume it
 
 The holder of a task holds a lease with an expiry time and renews it while working. If the lease expires, the task is
-released by its owner or the coordinator, not by the agent that is still running. The next holder resumes from the last
+released by its owner or the coordinator, not by the worker that is still running. The next holder resumes from the last
 recorded output, not from the start, unless the record says otherwise.
 
 Accept when:
@@ -69,9 +69,9 @@ Accept when:
 
 ## 6. Keep the reviewer separate
 
-The agent that produced an output is never the agent that approves it. A separate reviewer, which may be a person, reads
+The worker that produced an output is never the worker that approves it. A separate reviewer, which may be a person, reads
 the output with the task's acceptance criteria. If the work is code, the review follows the same rules as a coding
-agent review.
+worker review.
 
 Accept when:
 
@@ -80,8 +80,8 @@ Accept when:
 
 ## 7. Set stop rules before the run
 
-Write the limits in advance: a maximum number of rounds per task, a maximum number of calls per agent per hour, and the
-conditions that send a question to a person. Examples of the last kind: two agents disagree on a fact, a handoff is
+Write the limits in advance: a maximum number of rounds per task, a maximum number of calls per worker per hour, and the
+conditions that send a question to a person. Examples of the last kind: two workers disagree on a fact, a handoff is
 refused twice, or a rule in `roles.md` would have to change.
 
 Accept when:
@@ -106,20 +106,20 @@ Accept when:
 - The compare-and-set test proves a stale write is refused. It does not prove the logic of the write was right.
 - The handoff hash check proves the receiver got the stated input. It does not prove the sender's output was correct.
 - The lease check proves an abandoned task is released. It does not prove the released work was saved safely outside the
-  agent.
-- The replay check proves the log matches the list. It does not prove the log recorded every real action, if an agent
+  worker.
+- The replay check proves the log matches the list. It does not prove the log recorded every real action, if an worker
   acted outside the log.
 
 ## Done means
 
 Done means: each task has one holder, every running role is written down, shared state is changed only through versioned
 writes, every handoff is a complete record, reviews were made by someone other than the producer, the stop limits fired
-as written when they should, and a replay reproduces the final task list. A system that runs many agents without these
+as written when they should, and a replay reproduces the final task list. A system that runs many workers without these
 records has not finished the method.
 
 ## Files to keep in the repo
 
-    roles.md        one entry per agent role: purpose, reads, writes, tools, tasks
+    roles.md        one entry per worker role: purpose, reads, writes, tools, tasks
     tasks.tsv       the one task list, with version numbers and holders
     handoffs/       one file per handoff, with input and output hashes
     reviews/        one review record per output, naming producer and reviewer
